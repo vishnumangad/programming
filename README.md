@@ -23,7 +23,7 @@ This repository will be continuously updated as I learn new technologies and dev
 
 **Vishnu S**
 
-B.Tech Computer Science and Engineering (AI)
+B.Tech Computer Science and Engineering (AI) Student
 
 Aspiring AI Engineer | Python Developer | Technology Enthusiast
 
