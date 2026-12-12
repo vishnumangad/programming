@@ -13,7 +13,7 @@ To strengthen my programming fundamentals, develop problem-solving abilities, an
 - Problem Solving
 - Modular Programming
 
-## 📚 Learning Approach
+## Learning Approach
 
 I believe in learning by building. Every project in this repository represents an opportunity to experiment, solve problems, understand concepts, and improve my development skills.
 
