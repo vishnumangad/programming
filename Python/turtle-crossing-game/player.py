@@ -12,3 +12,6 @@ class Player(Turtle):
         self.penup()
         self.setheading(90)
         self.goto(STARTING_POSITION)
+    def move(self):
+        y_cor=self.ycor()
+        self.goto(0,y_cor+MOVE_DISTANCE)
