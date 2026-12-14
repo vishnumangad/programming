@@ -8,6 +8,7 @@ class CarManager(Turtle):
           super().__init__()
           self.hideturtle()
           self.all_cars=[]
+          self.car_speed=STARTING_MOVE_DISTANCE
      def create_car(self):
           car=Turtle()
           car.shape('square')
@@ -19,6 +20,10 @@ class CarManager(Turtle):
           self.all_cars.append(car)
      def move_cars(self):
           for car in self.all_cars:
-              car.forward(STARTING_MOVE_DISTANCE)
+              car.forward(self.car_speed)
+     def clear_cars(self):
+        for car in self.all_cars:
+            car.hideturtle()
+          
 
           
