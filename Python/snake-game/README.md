@@ -7,6 +7,7 @@ A classic Snake Game built using Python's Turtle graphics module.
 - Random food generation.
 - Score tracking.
 - Modular code using Python classes.
+- Persistent High score tracking.
 
 ## Technologies Used
 - Python
