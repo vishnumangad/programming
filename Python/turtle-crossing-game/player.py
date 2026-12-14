@@ -15,3 +15,9 @@ class Player(Turtle):
     def move(self):
         y_cor=self.ycor()
         self.goto(0,y_cor+MOVE_DISTANCE)
+    def level_complete(self):
+        if self.ycor()>280:
+            return True
+        return False
+    def go_to_start(self):
+        self.goto(0, -280)

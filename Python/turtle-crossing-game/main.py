@@ -23,5 +23,9 @@ while game_is_on:
             game_is_on = False
             scoreboard.game_over()
             cars.clear_cars()
+        if player.level_complete():
+            player.go_to_start()
+            scoreboard.increase_level()
+            cars.level_up()
     screen.update()
 screen.exitonclick()

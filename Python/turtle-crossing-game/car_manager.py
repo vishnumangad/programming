@@ -24,6 +24,8 @@ class CarManager(Turtle):
      def clear_cars(self):
         for car in self.all_cars:
             car.hideturtle()
+     def level_up(self):
+        self.car_speed += MOVE_INCREMENT
           
 
           
