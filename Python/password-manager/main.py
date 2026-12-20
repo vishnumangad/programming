@@ -1,10 +1,15 @@
 from tkinter import *
+from tkinter import messagebox
 def save():
     website=input_val.get()
     email=em_us_val.get()
     password=password_value.get()
-    with open('data.txt','a') as data_file:
-        data_file.write(f"{website}|{email}|{password}")
+    is_ok=messagebox.askokcancel(title=website, message=f"The values you entered are:\n Email:{email}\n Password:{password}\n Is it OK to save it?")
+    if is_ok:
+        with open('data.txt','a') as data_file:
+            data_file.write(f"{website}|{email}|{password}\n")
+            input_val.delete(0, END)
+            password_value.delete(0, END)
 window=Tk()
 window.title("Password Manager")
 window.config(padx=20, pady=20)
