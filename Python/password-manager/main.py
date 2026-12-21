@@ -1,6 +1,7 @@
 from tkinter import *
 from tkinter import messagebox
 from random  import choice, randint, shuffle
+import json
 def pass_generate():
     letters = ['a', 'b', 'c', 'd', 'e', 'f', 'g', 'h', 'i', 'j', 'k', 'l', 'm', 'n', 'o', 'p', 'q', 'r', 's', 't', 'u', 'v', 'w', 'x', 'y', 'z', 'A', 'B', 'C', 'D', 'E', 'F', 'G', 'H', 'I', 'J', 'K', 'L', 'M', 'N', 'O', 'P', 'Q', 'R', 'S', 'T', 'U', 'V', 'W', 'X', 'Y', 'Z']
     numbers = ['0', '1', '2', '3', '4', '5', '6', '7', '8', '9']
@@ -16,13 +17,19 @@ def save():
     website=input_val.get()
     email=em_us_val.get()
     password=password_value.get()
+    new_data={
+        website:{
+            "email":email,
+            "password":password
+        }
+    }
     if len(website)==0 or len(password)==0:
         messagebox.showinfo(title="Empty fields found!",message="Please do not leave any fields empty!")
     else:    
         is_ok=messagebox.askokcancel(title=website, message=f"The values you entered are:\n Email:{email}\n Password:{password}\n Is it OK to save it?")
         if is_ok:
-            with open('data.txt','a') as data_file:
-                data_file.write(f"{website}|{email}|{password}\n")
+            with open('data.json','w') as data_file:
+                json.dump(new_data, data_file, indent=4)
                 input_val.delete(0, END)
                 password_value.delete(0, END)
 window=Tk()
