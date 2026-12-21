@@ -1,6 +1,14 @@
 {
     "Amazon": {
         "email": "test@gmail.com",
-        "password": "rK)$rm2lkgE7fB"
+        "password": "DE6MUQ03#(se&TZ5"
+    },
+    "Ebay": {
+        "email": "test@gmail.com",
+        "password": "&v167TeIZg!1&yQ"
+    },
+    "Flipkart": {
+        "email": "test@gmail.com",
+        "password": "tS2m+86cl+Kau$)"
     }
 }
