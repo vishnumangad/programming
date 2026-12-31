@@ -25,7 +25,7 @@ yesterday_closing_price=yesterday['4. close']
 day_before_yesterday=data_list[1]
 day_before_yesterday_closing_price=day_before_yesterday['4. close']
 difference=abs(float(yesterday_closing_price)-float(day_before_yesterday_closing_price))
-diff_percent=(difference/float(yesterday_closing_price))*100
+diff_percent=round((difference/float(yesterday_closing_price))*100)
 news_params={
     "apiKey":NEWS_API_KEY,
     "qInTitle":COMPANY_NAME
@@ -34,7 +34,7 @@ if diff_percent > 0.8:
     news_response=requests.get(NEWS_ENDPOINT, params=news_params)
     articles=news_response.json()['articles']
     three_articles=articles[:3]
-    formatted_articles=[f"Headline:{articles['Title']}, \nBrief:{articles['description']}" for article in three_articles]
+    formatted_articles=[f"{STOCK_NAME}:{diff_percent}% \n Headline:{articles['Title']}, \nBrief:{articles['description']}" for article in three_articles]
     with smtplib.SMTP('smpt.gmail.com', 587) as connection:
         connection.starttls()
         connection.login(user=MY_EMAIL, password=PASSWORD)
