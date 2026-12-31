@@ -1,15 +1,11 @@
 import requests
-import re
 import os
 from dotenv import load_dotenv
 load_dotenv(override=True)
 USERNAME=os.getenv("USERNAME")
 TOKEN=os.getenv("TOKEN")
-print("Username valid:", bool(re.fullmatch(
-    r"[a-z][a-z0-9-]{1,32}", USERNAME
-)))
-print(repr(USERNAME))
-print(len(USERNAME))
+ID=os.getenv("ID")
+pixela_endpoint='https://pixe.la/v1/users'
 user_params={
     
     "token":TOKEN,
@@ -17,5 +13,16 @@ user_params={
     "agreeTermsOfService":"yes",
     "notMinor":"yes"
 }
-response=requests.post("https://pixe.la/v1/users", json=user_params)
+graph_endpoint=f"{pixela_endpoint}/{USERNAME}/graphs"
+graph_params={
+    "id":ID,
+    "name":"Cycling graph",
+    "unit":"km",
+    "type":"float",
+    "color":"sora"
+}
+headers={
+    'X-USER-TOKEN':TOKEN
+}
+response=requests.post(url=graph_endpoint, json=graph_params, headers=headers)
 print(response.text)
