@@ -9,6 +9,8 @@ load_dotenv()
 APP_ID=os.getenv("APP_ID")
 API_KEY=os.getenv("API_KEY")
 SHEETY_ENDPOINT=os.getenv("SHEETY_ENDPOINT")
+SHEETY_USERNAME=os.getenv("SHEETY_USERNAME")
+SHEETY_PASSWORD=os.getenv("SHEETY_PASSWORD")
 BASE_URL="https://app.100daysofpython.dev"
 headers={
      'x-app-id':APP_ID,
@@ -31,5 +33,5 @@ for exercise in data["exercises"]:
             "calories":exercise['nf_calories']
         }
     }
-sheet_response=requests.post(url=SHEETY_ENDPOINT, json=sheet_inputs)
+sheet_response=requests.post(url=SHEETY_ENDPOINT, json=sheet_inputs, auth=(SHEETY_USERNAME, SHEETY_PASSWORD))
 print(sheet_response.text)
